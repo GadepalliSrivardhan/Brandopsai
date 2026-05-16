@@ -138,8 +138,43 @@ const viewMeta = {
   campaigns: ["Campaign Planner", "Plan channel-specific growth campaigns from brand signals."],
   content: ["Content Engine", "Draft, review, and approve content for campaign execution."],
   customers: ["Customer Voice", "Turn reviews, comments, tickets, and calls into action."],
+  forecast: ["Forecast Lab", "Model budget shifts, demand pressure, and channel allocation."],
+  ops: ["Growth Ops", "Run the weekly operating rhythm across owners, tasks, and decisions."],
   competitors: ["Competitor Monitor", "Track market moves and recommended counter-actions."],
   reports: ["Executive Reports", "Create board-ready weekly growth summaries."],
+};
+
+const deepData = {
+  nova: {
+    connectors: [["Shopify", "Synced 8m ago", "Orders, products, repeat purchase cohorts"], ["Meta Ads", "Synced 21m ago", "Creative fatigue, CAC, ROAS, audience overlap"], ["Klaviyo", "Synced 14m ago", "Email revenue, flows, deliverability, segments"], ["Gorgias", "Synced 1h ago", "Tickets, objections, refunds, shipping friction"]],
+    funnel: [["Traffic", "184k", 92, "Paid social quality rose after creator refresh."], ["PDP view", "61k", 67, "Routine education is still the biggest drop-off point."], ["Add cart", "12.8k", 49, "Bundle value messaging improves cart intent."], ["Purchase", "8.9k", 38, "Repeat buyers are carrying margin this week."]],
+    forecast: [["Week 1", 284, 62], ["Week 2", 301, 68], ["Week 3", 318, 73], ["Week 4", 344, 81], ["Week 5", 371, 88]],
+    channels: [["Email", "34%", "Highest margin channel; scale refill and winback flows."], ["Paid social", "28%", "Refresh hooks every 14 days to avoid CTR decay."], ["Creator", "22%", "Prioritize texture demos and routine education."], ["Search", "16%", "Protect branded terms against discount-led competitors."]],
+    budgets: [["Move $12k into retention", "Projected +$38k revenue with lower CAC exposure."], ["Hold discount depth below 12%", "Margin loss increases faster than conversion after this point."], ["Fund UGC testing", "Three new creative angles required before next spend lift."]],
+    ops: [["Monday", "Review retention cohorts and competitor offer pressure.", "Growth"], ["Tuesday", "Approve PDP education block and new serum bundle.", "Brand"], ["Wednesday", "Launch creator briefs and paid social refresh.", "Content"], ["Friday", "Read conversion, margin, and review movement.", "Exec"]],
+    owners: [["Asha", "Growth", 78, "Campaign launch, paid social refresh"], ["Mira", "Retention", 64, "Refill flow, subscriber bundle"], ["Dev", "Content", 52, "UGC briefs, routine copy"]],
+    feedback: [["Review", "The serum feels amazing, but I was not sure whether to use it before moisturizer."], ["Ticket", "Can you explain how often I should reorder the bundle?"], ["Comment", "I would buy the set if there was a simple morning routine guide."]],
+  },
+  atlas: {
+    connectors: [["HubSpot", "Synced 6m ago", "Pipeline, source quality, opportunity stages"], ["Salesforce", "Synced 19m ago", "Enterprise deal movement and expansion"], ["Gong", "Synced 32m ago", "Call objections, competitor mentions, next steps"], ["LinkedIn Ads", "Synced 11m ago", "Account engagement, CPL, campaign influence"]],
+    funnel: [["Visitors", "92k", 84, "Compliance content is attracting high-fit accounts."], ["MQL", "4.8k", 58, "Technical evaluation content improves conversion."], ["SQL", "1.5k", 42, "Migration proof is the missing handoff asset."], ["Closed won", "$1.8M", 26, "Procurement objections slow late-stage momentum."]],
+    forecast: [["Week 1", 1800, 51], ["Week 2", 1920, 58], ["Week 3", 2050, 63], ["Week 4", 2210, 71], ["Week 5", 2380, 78]],
+    channels: [["LinkedIn", "31%", "Best source for compliance-led enterprise demand."], ["Webinars", "26%", "Use migration proof as registration and sales follow-up."], ["Sales email", "24%", "Personalize by technical evaluation stage."], ["Search", "19%", "Capture high-intent implementation comparisons."]],
+    budgets: [["Shift 18% to ABM", "Target open opportunities in technical evaluation."], ["Create proof asset", "Expected to reduce sales cycle by 5 to 8 days."], ["Retarget evaluators", "Highest near-term pipeline influence opportunity."]],
+    ops: [["Monday", "Inspect late-stage deal blockers and call themes.", "Revenue"], ["Tuesday", "Publish migration proof and security one-pager.", "Marketing"], ["Thursday", "Run sales enablement on implementation objections.", "Sales"], ["Friday", "Review SQL acceptance and pipeline stage movement.", "Exec"]],
+    owners: [["Ravi", "Demand Gen", 72, "ABM campaign, LinkedIn tests"], ["Leah", "Product Marketing", 81, "Migration proof, sales cards"], ["Sam", "Revenue Ops", 57, "Pipeline QA, attribution"]],
+    feedback: [["Sales call", "We like the product, but migration risk is the board-level blocker."], ["Deal note", "Security team asked for implementation proof before procurement review."], ["Lost reason", "Competitor claimed a faster setup path with less IT involvement."]],
+  },
+  pulse: {
+    connectors: [["Client Shopify", "Synced 16m ago", "Revenue, product, retention by account"], ["Looker Studio", "Synced 41m ago", "Client reporting and blended dashboards"], ["Slack", "Synced 3m ago", "Approval delays and account risk signals"], ["Meta Ads", "Synced 24m ago", "Creative testing, CPA, spend pacing"]],
+    funnel: [["Client requests", "86", 79, "Most requests are reporting and creative approvals."], ["Strategy briefs", "42", 62, "Premium clients need clearer decision framing."], ["Approved tests", "28", 47, "Approval SLA is the operational bottleneck."], ["Revenue actions", "$2.4M", 35, "Retention recommendations are outperforming acquisition."]],
+    forecast: [["Week 1", 2400, 66], ["Week 2", 2520, 70], ["Week 3", 2630, 74], ["Week 4", 2790, 82], ["Week 5", 2960, 87]],
+    channels: [["Lifecycle", "36%", "Best incremental value for premium clients."], ["Paid social", "27%", "Needs faster approval rhythm to unlock tests."], ["Reporting", "22%", "Executive briefs reduce churn risk."], ["Sales", "15%", "Package retention audit as expansion offer."]],
+    budgets: [["Add strategy capacity", "Protect premium accounts with faster QBR delivery."], ["Package retention audit", "Expected +$130k expansion pipeline."], ["Automate report QA", "Reduce manual reporting time by another 35%."]],
+    ops: [["Monday", "Rank account risk and expansion opportunities.", "Strategy"], ["Tuesday", "Send approval impact notes to delayed clients.", "Client Success"], ["Wednesday", "Ship QBR briefs for premium accounts.", "Reporting"], ["Friday", "Review client revenue actions and renewal risk.", "Leadership"]],
+    owners: [["Ira", "Strategy", 86, "QBRs, retention audit"], ["Noah", "Client Success", 69, "Approvals, renewal risk"], ["Tara", "Reporting", 74, "Executive briefs, QA"]],
+    feedback: [["Client Slack", "Can you summarize the three decisions we need to make this week?"], ["QBR note", "The report is useful when it tells us what to do next, not just what happened."], ["Approval", "Please show the cost of waiting before escalating the creative test."]],
+  },
 };
 
 let activeBrand = localStorage.getItem("brandops-brand") || "nova";
@@ -249,6 +284,41 @@ function renderActions() {
   document.getElementById("actionCount").textContent = `${openCount} open`;
 }
 
+function renderConnectors() {
+  const connectors = deepData[activeBrand].connectors;
+  document.getElementById("connectorHealth").textContent = `${connectors.length} synced`;
+  document.getElementById("connectorList").innerHTML = connectors
+    .map(
+      ([name, status, detail]) => `
+        <article class="connector-card">
+          <div class="connector-top">
+            <strong>${name}</strong>
+            <span class="status-pill Approved">${status}</span>
+          </div>
+          <p>${detail}</p>
+        </article>
+      `
+    )
+    .join("");
+}
+
+function renderFunnel() {
+  document.getElementById("funnelList").innerHTML = deepData[activeBrand].funnel
+    .map(
+      ([stage, value, score, note]) => `
+        <article class="funnel-step">
+          <strong>${stage}</strong>
+          <div>
+            <div class="funnel-bar"><span style="width: ${score}%"></span></div>
+            <p>${note}</p>
+          </div>
+          <span>${value}</span>
+        </article>
+      `
+    )
+    .join("");
+}
+
 function renderCampaigns() {
   const campaigns = currentWorkspace().campaigns;
   document.getElementById("campaignCount").textContent = `${campaigns.length} plans`;
@@ -259,12 +329,37 @@ function renderCampaigns() {
           <div class="campaign-top">
             <div>
               <h3>${campaign.name}</h3>
-              <span class="campaign-meta">${campaign.goal} · ${campaign.channel}</span>
+              <span class="campaign-meta">${campaign.goal} - ${campaign.channel}</span>
             </div>
             <span class="status-pill ${campaign.status}">${campaign.status}</span>
           </div>
           <p>Owner: ${campaign.owner}. Expected impact: ${campaign.impact}.</p>
           <button data-launch="${index}">${campaign.status === "Live" ? "Mark reviewed" : "Launch campaign"}</button>
+        </article>
+      `
+    )
+    .join("");
+  renderCampaignBrief();
+}
+
+function renderCampaignBrief() {
+  const brand = currentBrand();
+  const campaign = currentWorkspace().campaigns[0];
+  const cluster = brand.clusters[0];
+  const competitor = brand.competitors[0];
+  document.getElementById("campaignBrief").innerHTML = [
+    ["Audience", `${brand.type} buyers showing ${cluster[0].toLowerCase()} and high purchase intent.`],
+    ["Message", `${campaign.name} should lead with ${brand.signals[0][0].toLowerCase()} and remove the top objection before asking for conversion.`],
+    ["Offer", `Use ${campaign.channel} with a controlled test window and ${campaign.impact} as the success case.`],
+    ["Proof", cluster[2]],
+    ["Risk", `${competitor[0]}: ${competitor[1]}.`],
+    ["KPI", `Primary goal: ${campaign.goal}. Secondary goal: improve the next funnel constraint.`],
+  ]
+    .map(
+      ([title, body]) => `
+        <article class="brief-section">
+          <span>${title}</span>
+          <p>${body}</p>
         </article>
       `
     )
@@ -304,6 +399,16 @@ function renderCustomers() {
     .join("");
   document.getElementById("objectionBrief").textContent =
     `${currentBrand().name} should prioritize the highest-signal customer theme this week, convert it into a campaign angle, and update the sales or product page experience before increasing spend.`;
+  document.getElementById("feedbackFeed").innerHTML = deepData[activeBrand].feedback
+    .map(
+      ([source, quote]) => `
+        <article class="evidence-item">
+          <span>${source}</span>
+          <p>${quote}</p>
+        </article>
+      `
+    )
+    .join("");
 }
 
 function renderCompetitors() {
@@ -315,6 +420,89 @@ function renderCompetitors() {
           <strong>${name}</strong>
           <p><b>Move:</b> ${move}</p>
           <p><b>Counter:</b> ${action}</p>
+        </article>
+      `
+    )
+    .join("");
+}
+
+function renderForecast() {
+  const budget = Number(document.getElementById("budgetRange")?.value || 12);
+  const discount = Number(document.getElementById("discountRange")?.value || 8);
+  const lift = Math.max(-12, Math.round(budget * 0.42 - discount * 0.28));
+  document.getElementById("budgetValue").textContent = `${budget > 0 ? "+" : ""}${budget}%`;
+  document.getElementById("discountValue").textContent = `${discount}%`;
+  document.getElementById("forecastScenario").textContent = lift >= 8 ? "Upside case" : lift < 0 ? "Risk case" : "Base case";
+  document.getElementById("forecastChart").innerHTML = deepData[activeBrand].forecast
+    .map(([week, value, confidence]) => {
+      const adjusted = Math.round(value * (1 + lift / 100));
+      return `
+        <div class="forecast-row">
+          <strong>${week}</strong>
+          <div class="forecast-bar"><span style="width: ${confidence}%"></span></div>
+          <span>${formatForecastValue(adjusted)}</span>
+        </div>
+      `;
+    })
+    .join("");
+  document.getElementById("scenarioOutput").innerHTML =
+    `<b>Modeled impact:</b> ${lift > 0 ? "+" : ""}${lift}% expected movement. ` +
+    `${lift >= 8 ? "This is worth funding if campaign approvals stay under 24 hours." : "Keep spend controlled until the top funnel constraint improves."}`;
+}
+
+function formatForecastValue(value) {
+  return currentBrand().type.includes("B2B") || currentBrand().type.includes("agency")
+    ? `$${(value / 1000).toFixed(1)}M`
+    : `$${value}k`;
+}
+
+function renderChannels() {
+  document.getElementById("channelList").innerHTML = deepData[activeBrand].channels
+    .map(
+      ([name, share, note]) => `
+        <article class="channel-row">
+          <span>${share} allocation</span>
+          <strong>${name}</strong>
+          <p>${note}</p>
+        </article>
+      `
+    )
+    .join("");
+  document.getElementById("budgetList").innerHTML = deepData[activeBrand].budgets
+    .map(
+      ([name, note]) => `
+        <article class="budget-row">
+          <span>Recommendation</span>
+          <strong>${name}</strong>
+          <p>${note}</p>
+        </article>
+      `
+    )
+    .join("");
+}
+
+function renderOps() {
+  document.getElementById("opsBoard").innerHTML = deepData[activeBrand].ops
+    .map(
+      ([day, task, owner]) => `
+        <article class="ops-item">
+          <strong>${day}</strong>
+          <p>${task}</p>
+          <span>${owner}</span>
+        </article>
+      `
+    )
+    .join("");
+  document.getElementById("ownerList").innerHTML = deepData[activeBrand].owners
+    .map(
+      ([name, role, load, work]) => `
+        <article class="owner-card">
+          <div class="owner-top">
+            <strong>${name}</strong>
+            <span>${role}</span>
+          </div>
+          <div class="owner-load"><span style="width: ${load}%"></span></div>
+          <p>${work}</p>
         </article>
       `
     )
@@ -341,11 +529,12 @@ function buildContent(channel) {
   const brand = currentBrand();
   const campaign = currentWorkspace().campaigns[0]?.name || "Growth Sprint";
   const firstAction = brand.actions[0][0].toLowerCase();
+  const tone = document.getElementById("contentTone")?.value || "Founder-led";
   return {
     channel,
     title: `${campaign} draft`,
     status: "Review",
-    copy: `${brand.name} insight: customers are ready for a clearer next step. Use this ${channel.toLowerCase()} to ${firstAction} and move the audience from interest to action this week.`,
+    copy: `${tone} angle for ${brand.name}: customers are ready for a clearer next step. Use this ${channel.toLowerCase()} to ${firstAction} and move the audience from interest to action this week.`,
   };
 }
 
@@ -366,6 +555,7 @@ function generateReport() {
       <li><b>Key risk:</b> ${risk[1]}</li>
       <li><b>Priority campaign:</b> ${campaign.name} across ${campaign.channel}, owned by ${campaign.owner}.</li>
       <li><b>Execution status:</b> ${workspace.actionsDone.length} actions completed and ${contentApproved} content assets approved.</li>
+      <li><b>Forecast:</b> ${deepData[activeBrand].budgets[0][1]}</li>
       <li><b>Next decision:</b> Fund the highest-confidence campaign for seven days, then review conversion and customer voice movement.</li>
     </ul>
   `;
@@ -388,10 +578,15 @@ function renderAll() {
   renderMetrics();
   renderSignals();
   renderActions();
+  renderConnectors();
+  renderFunnel();
   renderCampaigns();
   renderContent();
   renderCustomers();
   renderCompetitors();
+  renderForecast();
+  renderChannels();
+  renderOps();
   renderReport();
 }
 
@@ -500,5 +695,8 @@ document.getElementById("copyReportBtn").addEventListener("click", async () => {
     showToast("Copy unavailable in this browser");
   }
 });
+
+document.getElementById("budgetRange").addEventListener("input", renderForecast);
+document.getElementById("discountRange").addEventListener("input", renderForecast);
 
 renderAll();

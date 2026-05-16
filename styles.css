@@ -322,7 +322,10 @@ h3 {
 .pricing-grid,
 .metric-grid,
 .content-grid,
-.competitor-grid {
+.competitor-grid,
+.deep-grid,
+.forecast-layout,
+.ops-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
@@ -545,7 +548,9 @@ h3 {
 }
 
 .dashboard-grid,
-.report-layout {
+.report-layout,
+.forecast-layout,
+.ops-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.65fr);
   gap: 18px;
@@ -556,6 +561,13 @@ h3 {
 .action-list,
 .campaign-list,
 .cluster-list,
+.connector-list,
+.funnel-list,
+.channel-list,
+.budget-list,
+.ops-board,
+.owner-list,
+.evidence-feed,
 #reportOutput {
   display: grid;
   gap: 12px;
@@ -567,7 +579,15 @@ h3 {
 .campaign-card,
 .content-card,
 .cluster-item,
-.competitor-card {
+.competitor-card,
+.connector-card,
+.funnel-step,
+.channel-row,
+.budget-row,
+.ops-item,
+.owner-card,
+.evidence-item,
+.brief-section {
   padding: 16px;
   background: #f7f8f4;
   border: 1px solid var(--line);
@@ -586,6 +606,14 @@ h3 {
 .content-card p,
 .cluster-item p,
 .competitor-card p,
+.connector-card p,
+.funnel-step p,
+.channel-row p,
+.budget-row p,
+.ops-item p,
+.owner-card p,
+.evidence-item p,
+.brief-section p,
 .report-card li {
   margin: 0;
   color: #53605b;
@@ -688,6 +716,113 @@ h3 {
   font-size: 20px;
 }
 
+.deep-grid {
+  grid-template-columns: 0.85fr 1.15fr;
+  margin-top: 18px;
+}
+
+.connector-card,
+.funnel-step,
+.channel-row,
+.budget-row,
+.owner-card {
+  display: grid;
+  gap: 8px;
+}
+
+.connector-top,
+.owner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.funnel-step {
+  grid-template-columns: 120px minmax(0, 1fr) 88px;
+  align-items: center;
+}
+
+.funnel-bar,
+.forecast-bar,
+.owner-load {
+  height: 10px;
+  overflow: hidden;
+  background: #e3e8e2;
+  border-radius: 999px;
+}
+
+.funnel-bar span,
+.forecast-bar span,
+.owner-load span {
+  display: block;
+  height: 100%;
+  background: var(--green);
+}
+
+.campaign-brief-panel {
+  margin-top: 18px;
+}
+
+#campaignBrief {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.brief-section span,
+.evidence-item span,
+.channel-row span,
+.budget-row span,
+.ops-item span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.forecast-chart {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.forecast-row {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr) 76px;
+  align-items: center;
+  gap: 12px;
+}
+
+.range-control {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.range-control input {
+  width: 100%;
+  accent-color: var(--green);
+}
+
+.scenario-output {
+  margin-top: 18px;
+  padding: 16px;
+  background: #f7f8f4;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  line-height: 1.5;
+}
+
+.ops-item {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) 86px;
+  align-items: center;
+}
+
 .report-card ul {
   display: grid;
   gap: 10px;
@@ -759,7 +894,10 @@ h3 {
   .split-section,
   .app-shell,
   .dashboard-grid,
-  .report-layout {
+  .report-layout,
+  .deep-grid,
+  .forecast-layout,
+  .ops-grid {
     grid-template-columns: 1fr;
   }
 
@@ -806,7 +944,8 @@ h3 {
   .pricing-grid,
   .metric-grid,
   .content-grid,
-  .competitor-grid {
+  .competitor-grid,
+  #campaignBrief {
     grid-template-columns: 1fr;
   }
 

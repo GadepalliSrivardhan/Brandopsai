@@ -11,6 +11,12 @@ It includes:
 - Content engine with approvals
 - Customer voice intelligence
 - Competitor monitor
+- Connector health and data-source status
+- Funnel diagnosis with AI notes
+- Forecast lab with scenario sliders
+- Budget and channel allocation recommendations
+- Weekly growth operating rhythm
+- Owner workload tracking
 - Executive report generator
 - Local browser persistence through `localStorage`
 

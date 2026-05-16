@@ -161,6 +161,8 @@
             <button data-view="campaigns">Campaigns</button>
             <button data-view="content">Content</button>
             <button data-view="customers">Customers</button>
+            <button data-view="forecast">Forecast</button>
+            <button data-view="ops">Ops</button>
             <button data-view="competitors">Competitors</button>
             <button data-view="reports">Reports</button>
           </nav>
@@ -205,6 +207,22 @@
                 <div class="action-list" id="actionList"></div>
               </article>
             </div>
+            <div class="deep-grid">
+              <article class="panel">
+                <div class="panel-title">
+                  <h3>Connected data</h3>
+                  <span id="connectorHealth">0 synced</span>
+                </div>
+                <div class="connector-list" id="connectorList"></div>
+              </article>
+              <article class="panel">
+                <div class="panel-title">
+                  <h3>Funnel diagnosis</h3>
+                  <span>AI read</span>
+                </div>
+                <div class="funnel-list" id="funnelList"></div>
+              </article>
+            </div>
           </div>
 
           <div class="view" id="view-campaigns">
@@ -230,6 +248,13 @@
               </div>
               <div class="campaign-list" id="campaignList"></div>
             </div>
+            <div class="panel campaign-brief-panel">
+              <div class="panel-title">
+                <h3>Campaign brief builder</h3>
+                <span>Generated from signals</span>
+              </div>
+              <div id="campaignBrief"></div>
+            </div>
           </div>
 
           <div class="view" id="view-content">
@@ -239,6 +264,12 @@
                 <p>Generate channel-ready assets from the active campaign.</p>
               </div>
               <div class="composer-controls">
+                <select id="contentTone">
+                  <option>Founder-led</option>
+                  <option>Performance direct</option>
+                  <option>Educational</option>
+                  <option>Premium editorial</option>
+                </select>
                 <select id="contentChannel">
                   <option>LinkedIn post</option>
                   <option>Instagram caption</option>
@@ -266,6 +297,68 @@
                   <span>AI synthesis</span>
                 </div>
                 <p class="report-copy" id="objectionBrief"></p>
+                <div class="evidence-feed" id="feedbackFeed"></div>
+              </article>
+            </div>
+          </div>
+
+          <div class="view" id="view-forecast">
+            <div class="forecast-layout">
+              <article class="panel">
+                <div class="panel-title">
+                  <h3>Growth forecast</h3>
+                  <span id="forecastScenario">Base case</span>
+                </div>
+                <div class="forecast-chart" id="forecastChart"></div>
+              </article>
+              <article class="panel">
+                <h3>Scenario planner</h3>
+                <label class="range-control">
+                  Budget shift
+                  <input id="budgetRange" type="range" min="-20" max="40" value="12" />
+                  <span id="budgetValue">+12%</span>
+                </label>
+                <label class="range-control">
+                  Discount pressure
+                  <input id="discountRange" type="range" min="0" max="30" value="8" />
+                  <span id="discountValue">8%</span>
+                </label>
+                <div class="scenario-output" id="scenarioOutput"></div>
+              </article>
+            </div>
+            <div class="deep-grid">
+              <article class="panel">
+                <div class="panel-title">
+                  <h3>Channel mix</h3>
+                  <span>Next 30 days</span>
+                </div>
+                <div class="channel-list" id="channelList"></div>
+              </article>
+              <article class="panel">
+                <div class="panel-title">
+                  <h3>Budget recommendations</h3>
+                  <span>AI allocation</span>
+                </div>
+                <div class="budget-list" id="budgetList"></div>
+              </article>
+            </div>
+          </div>
+
+          <div class="view" id="view-ops">
+            <div class="ops-grid">
+              <article class="panel">
+                <div class="panel-title">
+                  <h3>Growth operating rhythm</h3>
+                  <span id="opsWeek">Week 21</span>
+                </div>
+                <div class="ops-board" id="opsBoard"></div>
+              </article>
+              <article class="panel">
+                <div class="panel-title">
+                  <h3>Team workload</h3>
+                  <span>Owners</span>
+                </div>
+                <div class="owner-list" id="ownerList"></div>
               </article>
             </div>
           </div>
