@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="BrandOps AI is a growth command center for B2B and D2C brands that turns scattered sales, marketing, customer, and competitor data into weekly action."
+    />
+    <title>BrandOps AI | Growth Command Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="BrandOps AI home">
+        <span class="brand-mark">B</span>
+        <span>BrandOps AI</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#product">Product</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#dashboard">Live demo</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <a class="nav-cta" href="#dashboard">Open demo</a>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-backdrop" aria-hidden="true">
+          <div class="signal-grid">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="hero-content">
+          <p class="eyebrow">Growth operating system for modern brands</p>
+          <h1>Turn brand chaos into a weekly growth plan.</h1>
+          <p class="hero-copy">
+            BrandOps AI gives B2B and D2C teams one place to understand revenue,
+            campaigns, customers, competitors, and the next actions that matter.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-action" href="#dashboard">Explore product</a>
+            <a class="secondary-action" href="#product">View platform</a>
+          </div>
+          <div class="proof-row" aria-label="Product proof points">
+            <span>Shopify-ready</span>
+            <span>CRM-ready</span>
+            <span>Team approvals</span>
+            <span>Weekly reports</span>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-label="Executive summary preview">
+          <div class="panel-header">
+            <span>Weekly command brief</span>
+            <strong id="heroScore">84</strong>
+          </div>
+          <div class="brief-list">
+            <div>
+              <span class="dot green"></span>
+              <p>Retention campaign is driving the highest margin revenue.</p>
+            </div>
+            <div>
+              <span class="dot amber"></span>
+              <p>Competitor offer pressure increased in premium bundles.</p>
+            </div>
+            <div>
+              <span class="dot blue"></span>
+              <p>Customer objections point to onboarding clarity.</p>
+            </div>
+          </div>
+          <div class="mini-chart" aria-hidden="true">
+            <span style="height: 42%"></span>
+            <span style="height: 58%"></span>
+            <span style="height: 46%"></span>
+            <span style="height: 72%"></span>
+            <span style="height: 64%"></span>
+            <span style="height: 86%"></span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section product-band" id="product">
+        <div class="section-heading">
+          <p class="eyebrow">The platform</p>
+          <h2>One workspace for brand intelligence, execution, and reporting.</h2>
+        </div>
+        <div class="feature-grid">
+          <article>
+            <span class="feature-icon">01</span>
+            <h3>Brand Intelligence</h3>
+            <p>Track growth health, funnel pressure, product momentum, and market signals in one executive view.</p>
+          </article>
+          <article>
+            <span class="feature-icon">02</span>
+            <h3>Campaign Planner</h3>
+            <p>Generate launch, retention, and seasonal campaigns with channel mix, KPI goals, and owner workflow.</p>
+          </article>
+          <article>
+            <span class="feature-icon">03</span>
+            <h3>Content Engine</h3>
+            <p>Create brand-safe posts, emails, ads, and landing page copy with approval status and calendar slots.</p>
+          </article>
+          <article>
+            <span class="feature-icon">04</span>
+            <h3>Customer Voice</h3>
+            <p>Cluster reviews, tickets, and comments into objections, praise, requests, and product actions.</p>
+          </article>
+          <article>
+            <span class="feature-icon">05</span>
+            <h3>Competitor Monitor</h3>
+            <p>Watch pricing, positioning, offers, content cadence, and weekly changes that affect your brand.</p>
+          </article>
+          <article>
+            <span class="feature-icon">06</span>
+            <h3>Executive Reports</h3>
+            <p>Produce board-ready weekly reports that explain what happened, why it happened, and what to do next.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section split-section" id="solutions">
+        <div>
+          <p class="eyebrow">Solutions</p>
+          <h2>Built for the teams that need decisions, not more dashboards.</h2>
+        </div>
+        <div class="solution-list">
+          <button class="solution-card active" data-solution="d2c">
+            <span>D2C brands</span>
+            <strong>Retention, product momentum, paid social, email, reviews.</strong>
+          </button>
+          <button class="solution-card" data-solution="b2b">
+            <span>B2B teams</span>
+            <strong>Pipeline quality, content, sales enablement, lead objections.</strong>
+          </button>
+          <button class="solution-card" data-solution="agency">
+            <span>Agencies</span>
+            <strong>Multi-client reporting, approvals, growth actions, proof of work.</strong>
+          </button>
+        </div>
+      </section>
+
+      <section class="app-shell" id="dashboard" aria-label="BrandOps AI product demo">
+        <aside class="sidebar">
+          <div class="workspace-switcher">
+            <span class="workspace-logo">N</span>
+            <div>
+              <strong id="brandName">Nova & Co.</strong>
+              <small id="brandType">D2C skincare</small>
+            </div>
+          </div>
+          <nav class="app-nav" aria-label="Dashboard sections">
+            <button class="active" data-view="command">Command</button>
+            <button data-view="campaigns">Campaigns</button>
+            <button data-view="content">Content</button>
+            <button data-view="customers">Customers</button>
+            <button data-view="competitors">Competitors</button>
+            <button data-view="reports">Reports</button>
+          </nav>
+          <div class="brand-controls">
+            <label for="brandSelect">Demo brand</label>
+            <select id="brandSelect">
+              <option value="nova">Nova & Co. D2C</option>
+              <option value="atlas">AtlasCloud B2B</option>
+              <option value="pulse">PulseWorks Agency</option>
+            </select>
+          </div>
+        </aside>
+
+        <section class="dashboard">
+          <div class="dashboard-header">
+            <div>
+              <p class="eyebrow">Live product demo</p>
+              <h2 id="viewTitle">Command Center</h2>
+              <p id="viewSubtitle">Your weekly growth health, risks, and recommended actions.</p>
+            </div>
+            <div class="header-actions">
+              <button id="generateReportBtn">Generate report</button>
+              <button class="primary-button" id="planCampaignBtn">Plan campaign</button>
+            </div>
+          </div>
+
+          <div class="view active" id="view-command">
+            <div class="metric-grid" id="metricGrid"></div>
+            <div class="dashboard-grid">
+              <article class="panel large">
+                <div class="panel-title">
+                  <h3>Growth signals</h3>
+                  <span id="weekLabel">This week</span>
+                </div>
+                <div class="signal-board" id="signalBoard"></div>
+              </article>
+              <article class="panel">
+                <div class="panel-title">
+                  <h3>AI next actions</h3>
+                  <span id="actionCount">0 open</span>
+                </div>
+                <div class="action-list" id="actionList"></div>
+              </article>
+            </div>
+          </div>
+
+          <div class="view" id="view-campaigns">
+            <div class="composer panel">
+              <div>
+                <h3>AI Campaign Planner</h3>
+                <p>Choose a goal and let BrandOps draft a campaign plan.</p>
+              </div>
+              <div class="composer-controls">
+                <select id="campaignGoal">
+                  <option>Increase repeat purchases</option>
+                  <option>Launch a new product</option>
+                  <option>Improve lead quality</option>
+                  <option>Win back inactive customers</option>
+                </select>
+                <button class="primary-button" id="createCampaignBtn">Create plan</button>
+              </div>
+            </div>
+            <div class="table-panel panel">
+              <div class="panel-title">
+                <h3>Campaign pipeline</h3>
+                <span id="campaignCount"></span>
+              </div>
+              <div class="campaign-list" id="campaignList"></div>
+            </div>
+          </div>
+
+          <div class="view" id="view-content">
+            <div class="composer panel">
+              <div>
+                <h3>Content Engine</h3>
+                <p>Generate channel-ready assets from the active campaign.</p>
+              </div>
+              <div class="composer-controls">
+                <select id="contentChannel">
+                  <option>LinkedIn post</option>
+                  <option>Instagram caption</option>
+                  <option>Email sequence</option>
+                  <option>Ad copy</option>
+                </select>
+                <button class="primary-button" id="createContentBtn">Draft content</button>
+              </div>
+            </div>
+            <div class="content-grid" id="contentGrid"></div>
+          </div>
+
+          <div class="view" id="view-customers">
+            <div class="dashboard-grid">
+              <article class="panel large">
+                <div class="panel-title">
+                  <h3>Customer voice clusters</h3>
+                  <span>Reviews, tickets, comments</span>
+                </div>
+                <div class="cluster-list" id="clusterList"></div>
+              </article>
+              <article class="panel">
+                <div class="panel-title">
+                  <h3>Objection brief</h3>
+                  <span>AI synthesis</span>
+                </div>
+                <p class="report-copy" id="objectionBrief"></p>
+              </article>
+            </div>
+          </div>
+
+          <div class="view" id="view-competitors">
+            <div class="competitor-grid" id="competitorGrid"></div>
+          </div>
+
+          <div class="view" id="view-reports">
+            <div class="report-layout">
+              <article class="panel report-card">
+                <div class="panel-title">
+                  <h3>Executive report</h3>
+                  <span id="reportStatus">Ready</span>
+                </div>
+                <div id="reportOutput"></div>
+              </article>
+              <article class="panel">
+                <h3>Report controls</h3>
+                <p class="report-copy">
+                  Generate a fresh weekly report from the current metrics, campaigns,
+                  customer voice, and competitor signals.
+                </p>
+                <button class="primary-button full" id="refreshReportBtn">Refresh report</button>
+                <button class="ghost-button full" id="copyReportBtn">Copy report</button>
+              </article>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="section pricing-band" id="pricing">
+        <div class="section-heading">
+          <p class="eyebrow">Pricing</p>
+          <h2>Start with one brand. Scale to many teams.</h2>
+        </div>
+        <div class="pricing-grid">
+          <article>
+            <h3>Growth</h3>
+            <strong>$149/mo</strong>
+            <p>For founders and lean marketing teams.</p>
+            <span>1 brand workspace</span>
+            <span>Campaign and content engine</span>
+            <span>Weekly report</span>
+          </article>
+          <article class="featured-price">
+            <h3>Scale</h3>
+            <strong>$399/mo</strong>
+            <p>For fast-growing D2C and B2B teams.</p>
+            <span>5 workspaces</span>
+            <span>Competitor and customer intelligence</span>
+            <span>Approval workflows</span>
+          </article>
+          <article>
+            <h3>Agency</h3>
+            <strong>Custom</strong>
+            <p>For operators managing multiple brands.</p>
+            <span>Unlimited clients</span>
+            <span>White-label reporting</span>
+            <span>Shared team seats</span>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
