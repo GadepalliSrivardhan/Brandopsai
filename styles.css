@@ -464,13 +464,47 @@ h3 {
 }
 
 .brand-controls select,
-.composer select {
+.composer select,
+.company-form select,
+.company-form input {
   width: 100%;
   min-height: 42px;
   padding: 0 12px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: white;
+}
+
+.try-company-card {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 14px;
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+}
+
+.try-company-card span {
+  font-weight: 900;
+}
+
+.try-company-card p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.try-company-card button {
+  min-height: 38px;
+  color: var(--ink);
+  background: white;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 900;
 }
 
 .dashboard {
@@ -885,6 +919,102 @@ h3 {
   transform: translateY(0);
 }
 
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: rgba(17, 26, 24, 0.58);
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.onboarding-modal {
+  width: min(860px, 100%);
+  max-height: calc(100vh - 44px);
+  overflow: auto;
+  padding: 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.modal-head h2 {
+  margin-bottom: 0;
+  font-size: 34px;
+}
+
+.icon-button {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.company-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.company-form label,
+.company-form fieldset {
+  display: grid;
+  gap: 8px;
+  color: #43504c;
+  font-weight: 800;
+}
+
+.company-form fieldset {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.company-form legend {
+  padding: 0 8px;
+}
+
+.company-form fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.company-form input[type="checkbox"] {
+  width: auto;
+  min-height: auto;
+  accent-color: var(--green);
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
 @media (max-width: 980px) {
   .nav {
     display: none;
@@ -950,9 +1080,15 @@ h3 {
   }
 
   .composer,
-  .dashboard-header {
+  .dashboard-header,
+  .modal-head {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .company-form,
+  .company-form fieldset {
+    grid-template-columns: 1fr;
   }
 
   .app-nav {

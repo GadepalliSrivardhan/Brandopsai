@@ -167,12 +167,17 @@
             <button data-view="reports">Reports</button>
           </nav>
           <div class="brand-controls">
-            <label for="brandSelect">Demo brand</label>
+            <label for="brandSelect">Workspace</label>
             <select id="brandSelect">
               <option value="nova">Nova & Co. D2C</option>
               <option value="atlas">AtlasCloud B2B</option>
               <option value="pulse">PulseWorks Agency</option>
             </select>
+          </div>
+          <div class="try-company-card">
+            <span>Use your company</span>
+            <p>Create a working BrandOps workspace from your brand details.</p>
+            <button id="openOnboardingBtn">Set up workspace</button>
           </div>
         </aside>
 
@@ -185,6 +190,7 @@
             </div>
             <div class="header-actions">
               <button id="generateReportBtn">Generate report</button>
+              <button id="openOnboardingHeaderBtn">Try your company</button>
               <button class="primary-button" id="planCampaignBtn">Plan campaign</button>
             </div>
           </div>
@@ -425,6 +431,65 @@
     </main>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="modal-backdrop" id="onboardingModal" aria-hidden="true">
+      <section class="onboarding-modal" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
+        <div class="modal-head">
+          <div>
+            <p class="eyebrow">Company onboarding</p>
+            <h2 id="onboardingTitle">Create your BrandOps workspace</h2>
+          </div>
+          <button class="icon-button" id="closeOnboardingBtn" aria-label="Close onboarding">X</button>
+        </div>
+        <form id="companyForm" class="company-form">
+          <label>
+            Company name
+            <input id="companyNameInput" required placeholder="Example: Acme Naturals" />
+          </label>
+          <label>
+            Business type
+            <select id="companyTypeInput">
+              <option value="D2C">D2C brand</option>
+              <option value="B2B">B2B company</option>
+              <option value="Agency">Agency</option>
+            </select>
+          </label>
+          <label>
+            Industry
+            <input id="industryInput" required placeholder="Skincare, SaaS, fashion, services..." />
+          </label>
+          <label>
+            Monthly revenue or pipeline
+            <input id="revenueInput" required placeholder="$80k, $1.2M pipeline, 15 clients..." />
+          </label>
+          <label>
+            Main growth goal
+            <select id="goalInput">
+              <option>Increase repeat purchases</option>
+              <option>Improve lead quality</option>
+              <option>Launch a new product</option>
+              <option>Reduce customer churn</option>
+              <option>Improve client reporting</option>
+            </select>
+          </label>
+          <label>
+            Top challenge
+            <input id="challengeInput" required placeholder="High CAC, low conversion, weak pipeline..." />
+          </label>
+          <fieldset>
+            <legend>Connect data sources</legend>
+            <label><input type="checkbox" name="connector" value="Website Analytics" checked /> Website Analytics</label>
+            <label><input type="checkbox" name="connector" value="CRM" checked /> CRM</label>
+            <label><input type="checkbox" name="connector" value="Ad Platform" checked /> Ad Platform</label>
+            <label><input type="checkbox" name="connector" value="Customer Support" /> Customer Support</label>
+            <label><input type="checkbox" name="connector" value="Email Marketing" /> Email Marketing</label>
+          </fieldset>
+          <div class="form-actions">
+            <button type="button" class="ghost-button" id="loadSampleBtn">Load example</button>
+            <button type="submit" class="primary-button">Generate workspace</button>
+          </div>
+        </form>
+      </section>
+    </div>
 
     <script src="app.js"></script>
   </body>

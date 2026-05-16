@@ -177,8 +177,25 @@ const deepData = {
   },
 };
 
+restoreCustomWorkspace();
+
 let activeBrand = localStorage.getItem("brandops-brand") || "nova";
 let state = loadState();
+
+if (!brandData[activeBrand]) {
+  activeBrand = "nova";
+}
+
+Object.entries(brandData).forEach(([key, value]) => {
+  if (!state[key]) {
+    state[key] = {
+      actionsDone: [],
+      campaigns: [...value.campaigns],
+      content: [...value.content],
+      report: "",
+    };
+  }
+});
 
 function loadState() {
   const saved = localStorage.getItem("brandops-state");
@@ -215,6 +232,31 @@ function currentWorkspace() {
   return state[activeBrand];
 }
 
+function restoreCustomWorkspace() {
+  const saved = localStorage.getItem("brandops-custom-workspace");
+  if (!saved) return;
+  try {
+    const workspace = JSON.parse(saved);
+    brandData.custom = workspace.brand;
+    deepData.custom = workspace.deep;
+  } catch {
+    localStorage.removeItem("brandops-custom-workspace");
+  }
+}
+
+function renderWorkspaceOptions() {
+  const select = document.getElementById("brandSelect");
+  const labels = {
+    nova: "Nova & Co. D2C",
+    atlas: "AtlasCloud B2B",
+    pulse: "PulseWorks Agency",
+    custom: brandData.custom ? `${brandData.custom.name} workspace` : null,
+  };
+  select.innerHTML = Object.keys(brandData)
+    .map((key) => `<option value="${key}">${labels[key] || brandData[key].name}</option>`)
+    .join("");
+}
+
 function showToast(message) {
   const toast = document.getElementById("toast");
   toast.textContent = message;
@@ -223,8 +265,147 @@ function showToast(message) {
   showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 2600);
 }
 
+function openOnboarding() {
+  document.getElementById("onboardingModal").classList.add("open");
+  document.getElementById("onboardingModal").setAttribute("aria-hidden", "false");
+  document.getElementById("companyNameInput").focus();
+}
+
+function closeOnboarding() {
+  document.getElementById("onboardingModal").classList.remove("open");
+  document.getElementById("onboardingModal").setAttribute("aria-hidden", "true");
+}
+
+function companyKindLabel(type, industry) {
+  if (type === "B2B") return `B2B ${industry}`;
+  if (type === "Agency") return `${industry} agency`;
+  return `D2C ${industry}`;
+}
+
+function buildCustomWorkspace(input) {
+  const isB2B = input.type === "B2B";
+  const isAgency = input.type === "Agency";
+  const mark = input.name.trim().charAt(0).toUpperCase() || "C";
+  const revenueLabel = isB2B ? "Pipeline" : isAgency ? "Client revenue" : "Revenue";
+  const conversionLabel = isB2B ? "MQL to SQL" : isAgency ? "Approval SLA" : "Conversion";
+  const channels = isB2B
+    ? ["LinkedIn", "Webinars", "Sales email", "Search"]
+    : isAgency
+      ? ["Lifecycle", "Paid social", "Reporting", "Sales"]
+      : ["Email", "Paid social", "Creator", "Search"];
+  const connectorRows = input.connectors.length ? input.connectors : ["Website Analytics", "CRM", "Ad Platform"];
+
+  const brand = {
+    name: input.name,
+    type: companyKindLabel(input.type, input.industry),
+    mark,
+    metrics: [
+      [revenueLabel, input.revenue, "+8.6%"],
+      [conversionLabel, isB2B ? "29%" : isAgency ? "20h" : "3.9%", "+3 pts"],
+      [isB2B ? "Win rate" : isAgency ? "Active clients" : "Repeat rate", isB2B ? "22%" : isAgency ? "12" : "28%", "+4.2%"],
+      [isB2B ? "Sales cycle" : isAgency ? "Report time" : "CAC", isB2B ? "46d" : isAgency ? "5.2h" : "$38", "-7.4%"],
+      ["Brand health", "76", "+6"],
+      ["Open actions", "8", "4 urgent"],
+    ],
+    signals: [
+      ["Growth constraint", `${input.challenge} is limiting ${input.goal.toLowerCase()} and should become this week's operating priority.`, "amber"],
+      ["Audience intent", `${input.industry} buyers are engaging most with proof-led and problem-aware messaging.`, "green"],
+      ["Execution gap", `The team has enough signal to act, but needs clearer owners, timelines, and channel focus.`, "coral"],
+      ["Customer theme", `Customers need a simpler reason to believe before they convert or expand.`, "blue"],
+    ],
+    actions: [
+      ["Create growth brief", `Turn ${input.challenge.toLowerCase()} into a one-page campaign brief with KPI, owner, and deadline.`],
+      ["Launch focused campaign", `Run a 14-day ${channels[0]} and ${channels[1]} sprint for ${input.goal.toLowerCase()}.`],
+      ["Update conversion page", `Add proof, objection handling, and a clearer next step for ${input.industry} buyers.`],
+      ["Review weekly report", "Compare forecast, channel movement, customer voice, and competitor pressure every Friday."],
+    ],
+    campaigns: [
+      { name: `${input.goal} Sprint`, goal: input.goal, channel: `${channels[0]} + ${channels[1]}`, owner: "Growth", status: "Review", impact: isB2B ? "$180k pipeline" : isAgency ? "$74k retained" : "$32k revenue" },
+      { name: `${input.industry} Proof Campaign`, goal: `Reduce ${input.challenge}`, channel: `${channels[2]} + ${channels[3]}`, owner: "Marketing", status: "Review", impact: isB2B ? "$95k influenced" : isAgency ? "$48k expansion" : "$21k projected" },
+    ],
+    content: [
+      { channel: isB2B ? "LinkedIn post" : "Instagram caption", title: `${input.industry} proof post`, status: "Review", copy: `${input.name} helps ${input.industry} buyers move past ${input.challenge.toLowerCase()} with a clearer path to ${input.goal.toLowerCase()}.` },
+      { channel: "Email sequence", title: "Decision-maker follow-up", status: "Review", copy: `This week, focus on one decision: remove ${input.challenge.toLowerCase()} and make the next action obvious.` },
+    ],
+    clusters: [
+      [input.challenge, 84, `Customer and team signals repeatedly point to ${input.challenge.toLowerCase()} as the highest-friction issue.`],
+      ["Proof demand", 76, `Buyers want evidence that ${input.name} can deliver ${input.goal.toLowerCase()} before they commit.`],
+      ["Channel clarity", 68, `The strongest channels need a tighter message and a weekly owner cadence.`],
+    ],
+    competitors: [
+      ["Closest competitor", `Positioning around ${input.challenge.toLowerCase()}`, "High", `Counter with proof, clearer ROI, and faster time-to-value.`],
+      ["Price-led alternative", "Discount-heavy offer", "Medium", "Avoid matching discount first; add value and reduce perceived risk."],
+      ["Content leader", `${input.industry} education push`, "Medium", "Publish practical guides and conversion-focused proof."],
+      ["Niche player", "Audience-specific landing page", "Low", "Create segmented messaging for the highest-value audience."],
+    ],
+  };
+
+  const deep = {
+    connectors: connectorRows.map((connector, index) => [
+      connector,
+      `Connected ${index + 4}m ago`,
+      `${connector} signals are mapped into campaigns, reports, and forecast recommendations.`,
+    ]),
+    funnel: [
+      ["Awareness", "100%", 86, `${channels[0]} is the current strongest top-of-funnel source.`],
+      ["Interest", "48%", 62, `Interest drops when ${input.challenge.toLowerCase()} is not addressed early.`],
+      ["Intent", "21%", 44, `Proof and clearer offer framing should improve qualified intent.`],
+      ["Conversion", "9%", 31, `${input.goal} depends on removing the top conversion blocker.`],
+    ],
+    forecast: [["Week 1", 100, 55], ["Week 2", 112, 62], ["Week 3", 126, 68], ["Week 4", 141, 74], ["Week 5", 158, 82]],
+    channels: channels.map((channel, index) => [
+      channel,
+      `${[32, 26, 23, 19][index]}%`,
+      `${channel} should focus on ${input.goal.toLowerCase()} with objection-led creative.`,
+    ]),
+    budgets: [
+      [`Move budget into ${channels[0]}`, `Expected to improve ${input.goal.toLowerCase()} while directly addressing ${input.challenge.toLowerCase()}.`],
+      ["Create proof assets", `Use testimonials, numbers, demos, or case studies to reduce buyer hesitation.`],
+      ["Run a 14-day test", "Use one KPI, one owner, and one weekly report instead of scattered experiments."],
+    ],
+    ops: [
+      ["Monday", `Review ${input.challenge.toLowerCase()} evidence and pick one KPI.`, "Growth"],
+      ["Tuesday", `Approve campaign brief for ${input.goal.toLowerCase()}.`, "Marketing"],
+      ["Wednesday", `Launch ${channels[0]} and ${channels[1]} tests.`, "Content"],
+      ["Friday", "Review forecast, funnel movement, and customer voice.", "Leadership"],
+    ],
+    owners: [
+      ["Growth Lead", "Growth", 74, `${input.goal} campaign and KPI review`],
+      ["Marketing Lead", "Marketing", 63, "Proof assets, content, landing page"],
+      ["Ops Lead", "Operations", 56, "Connectors, reporting, weekly rhythm"],
+    ],
+    feedback: [
+      ["Customer signal", `I am interested, but ${input.challenge.toLowerCase()} makes the decision harder.`],
+      ["Sales note", `Prospects ask for proof before committing to ${input.goal.toLowerCase()}.`],
+      ["Team note", "The next step is clearer when there is one owner and one campaign brief."],
+    ],
+  };
+
+  return { brand, deep };
+}
+
+function createCustomWorkspace(input) {
+  const workspace = buildCustomWorkspace(input);
+  brandData.custom = workspace.brand;
+  deepData.custom = workspace.deep;
+  state.custom = {
+    actionsDone: [],
+    campaigns: [...workspace.brand.campaigns],
+    content: [...workspace.brand.content],
+    report: "",
+  };
+  activeBrand = "custom";
+  localStorage.setItem("brandops-custom-workspace", JSON.stringify(workspace));
+  saveState();
+  renderAll();
+  switchView("command");
+  closeOnboarding();
+  showToast(`${workspace.brand.name} workspace created`);
+}
+
 function renderBrandShell() {
   const brand = currentBrand();
+  renderWorkspaceOptions();
   document.getElementById("brandName").textContent = brand.name;
   document.getElementById("brandType").textContent = brand.type;
   document.querySelector(".workspace-logo").textContent = brand.mark;
@@ -698,5 +879,44 @@ document.getElementById("copyReportBtn").addEventListener("click", async () => {
 
 document.getElementById("budgetRange").addEventListener("input", renderForecast);
 document.getElementById("discountRange").addEventListener("input", renderForecast);
+
+document.getElementById("openOnboardingBtn").addEventListener("click", openOnboarding);
+document.getElementById("openOnboardingHeaderBtn").addEventListener("click", openOnboarding);
+document.getElementById("closeOnboardingBtn").addEventListener("click", closeOnboarding);
+document.getElementById("onboardingModal").addEventListener("click", (event) => {
+  if (event.target.id === "onboardingModal") closeOnboarding();
+});
+
+document.getElementById("loadSampleBtn").addEventListener("click", () => {
+  document.getElementById("companyNameInput").value = "Rivet Supply";
+  document.getElementById("companyTypeInput").value = "D2C";
+  document.getElementById("industryInput").value = "premium workwear";
+  document.getElementById("revenueInput").value = "$126k";
+  document.getElementById("goalInput").value = "Increase repeat purchases";
+  document.getElementById("challengeInput").value = "low second purchase rate";
+  document.querySelectorAll("input[name='connector']").forEach((input) => {
+    input.checked = ["Website Analytics", "Ad Platform", "Email Marketing", "Customer Support"].includes(input.value);
+  });
+});
+
+document.getElementById("companyForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const connectors = Array.from(document.querySelectorAll("input[name='connector']:checked")).map((input) => input.value);
+  createCustomWorkspace({
+    name: document.getElementById("companyNameInput").value.trim(),
+    type: document.getElementById("companyTypeInput").value,
+    industry: document.getElementById("industryInput").value.trim(),
+    revenue: document.getElementById("revenueInput").value.trim(),
+    goal: document.getElementById("goalInput").value,
+    challenge: document.getElementById("challengeInput").value.trim(),
+    connectors,
+  });
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && document.getElementById("onboardingModal").classList.contains("open")) {
+    closeOnboarding();
+  }
+});
 
 renderAll();

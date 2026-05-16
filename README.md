@@ -7,6 +7,7 @@ It includes:
 - Premium marketing website
 - Interactive SaaS dashboard
 - Demo workspaces for D2C, B2B SaaS, and agency use cases
+- Company onboarding flow for real visitors to create their own workspace
 - Campaign planner
 - Content engine with approvals
 - Customer voice intelligence
@@ -19,6 +20,8 @@ It includes:
 - Owner workload tracking
 - Executive report generator
 - Local browser persistence through `localStorage`
+
+Visitors can click **Try your company**, enter company details, select business type, choose connected data sources, and generate a working custom BrandOps workspace. The workspace is saved locally in the browser and can be used across the dashboard modules.
 
 ## Run locally
 
